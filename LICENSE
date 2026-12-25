@@ -1,0 +1,10 @@
+Quran Bangla website
+Copyright (c) 2026 Imran Ahmed. All rights reserved.
+
+This licence covers the website source code, design and the Quran Bangla logo.
+Third-party data and libraries keep their own licences:
+  - Quran text, translations, transliteration: quran-json 3.1.2, CC BY-SA 4.0
+    https://github.com/risan/quran-json (Arabic text from https://quranenc.com)
+  - Mushaf divisions, hadith index: fawazahmed0/quran-api and hadith-api
+  - Fonts: Hind Siliguri, Noto Serif Bengali, Noto Sans Arabic, Amiri Quran (SIL Open Font License)
+  - npm dependencies: see each package

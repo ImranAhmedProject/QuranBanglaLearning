@@ -1,0 +1,25 @@
+.layout { display: grid; gap: var(--s5); padding-block: var(--s5) var(--s8); min-height: 70vh; }
+.layout > * { min-width: 0; }
+@media (min-width: 64rem) { .layout { grid-template-columns: 16rem minmax(0, 1fr); align-items: start; } .side { position: sticky; top: calc(var(--header) + var(--s4)); } }
+.side { display: grid; gap: var(--s3); min-width: 0; }
+.who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s3); padding: var(--s4); border-radius: var(--r); background: var(--forest); color: #f7f2e6; }
+.who > div { display: grid; overflow: hidden; }
+.who small { color: #c5d3cc; overflow: hidden; text-overflow: ellipsis; }
+.avatar { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--gold); color: var(--forest); font-size: var(--t-xl); font-weight: 700; }
+.signin { color: var(--gold); font-weight: 600; }
+.nav { display: flex; gap: var(--s2); overflow-x: auto; padding-bottom: var(--s1); }
+.nav a { white-space: nowrap; padding: var(--s2) var(--s4); border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); }
+.nav a[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+@media (min-width: 64rem) { .nav { display: grid; overflow: visible; } }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--s3); }
+.stat { display: grid; gap: var(--s1); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.stat b { font-family: var(--serif); font-size: var(--t-2xl); color: var(--link); line-height: 1.2; }
+.chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 3px; height: 10rem; margin: 0; padding: 0; list-style: none; }
+.chart li { display: grid; align-content: end; justify-items: center; height: 100%; min-width: 0; }
+.chart i { display: block; width: 100%; max-width: 2.5rem; min-height: 3px; border-radius: 4px 4px 0 0; background: var(--primary); }
+.chart small { font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.badge { display: grid; gap: var(--s1); justify-items: center; text-align: center; padding: var(--s4); border: 1px dashed var(--line); border-radius: var(--r); color: var(--muted); }
+.badge[data-earned="true"] { border: 1px solid var(--gold); color: var(--text); background: var(--soft); }
+.badge span { font-size: 1.75rem; color: var(--gold); }
+.entry { display: grid; gap: var(--s2); }
+.entry .ar { font-size: 1.6rem; text-align: right; }

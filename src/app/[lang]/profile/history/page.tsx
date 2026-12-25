@@ -1,0 +1,10 @@
+import { HistoryList } from "@/components/profile/SavedList";
+import { liteSurahs } from "@/lib/quran/lite";
+import { metadataFor, pageContext, type LangParams } from "@/lib/page";
+
+export const generateMetadata = metadataFor("/profile/history", "history", ["আপনার ব্যক্তিগত পেজ।", "Your personal page.", "صفحتك الشخصية."], false);
+
+export default async function Page({ params }: LangParams) {
+  await pageContext(params);
+  return <HistoryList surahs={liteSurahs()} />;
+}

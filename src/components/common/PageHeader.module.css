@@ -1,0 +1,5 @@
+.header { display: grid; gap: var(--s2); padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+.header > p { max-width: 68ch; }
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; font-size: var(--t-sm); color: var(--muted); }
+.crumbs li + li::before { content: "/"; margin-inline-end: var(--s2); opacity: .5; }
+.crumbs a:hover { color: var(--link); }

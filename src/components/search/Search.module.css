@@ -1,0 +1,4 @@
+.box { min-height: 3.5rem; font-size: var(--t-lg); border-width: 2px; border-color: var(--primary); }
+.ar { font-size: 1.6rem; text-align: right; }
+.dim { opacity: .5; }
+.results mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inherit; }

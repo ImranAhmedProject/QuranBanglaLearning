@@ -1,0 +1,7 @@
+.body { display: grid; gap: var(--s5); }
+.body section { display: grid; gap: var(--s2); }
+.body p { max-width: 72ch; }
+.faq { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3) var(--s4); }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin-top: var(--s2); }
+.donate { display: grid; gap: var(--s3); border: 2px solid var(--gold); border-radius: var(--r); padding: var(--s5); background: var(--soft); }

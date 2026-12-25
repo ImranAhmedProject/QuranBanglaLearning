@@ -1,0 +1,42 @@
+{
+  "name": "quran-bangla-website",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "python3 tests/e2e/smoke.py",
+    "data:import": "python3 python/scripts/import_quran.py",
+    "data:validate": "python3 python/validators/validate_quran.py",
+    "check": "npm run data:validate && npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/amiri-quran": "^5.3.1",
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/noto-sans-arabic": "^5.3.1",
+    "@fontsource/noto-serif-bengali": "^5.3.1",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^13.10.0",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "5.9",
+    "vitest": "^3.2.7"
+  }
+}

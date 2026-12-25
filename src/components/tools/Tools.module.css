@@ -1,0 +1,16 @@
+.city { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.next { padding: var(--s4); border-radius: var(--r); background: var(--forest); color: #f7f2e6; font-size: var(--t-lg); border: 1px solid var(--gold); }
+.times { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+.times li { display: grid; justify-items: center; padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.times li[aria-current] { border: 2px solid var(--gold); background: var(--soft); }
+.compass { position: relative; width: 15rem; height: 15rem; border-radius: 50%; border: 6px double var(--gold); background: var(--soft); transition: transform .2s linear; }
+.north { position: absolute; top: .5rem; left: 50%; transform: translateX(-50%); font-weight: 700; }
+.needle { position: absolute; left: calc(50% - 1.25rem); top: 1.75rem; width: 2.5rem; height: 5.75rem; transform-origin: 50% 100%; }
+.needle::after { content: ""; position: absolute; left: calc(50% - 2px); top: 2.5rem; bottom: 0; width: 4px; background: var(--primary); }
+.needle b { display: block; font-size: 2rem; text-align: center; }
+.hero { display: grid; justify-items: center; gap: var(--s1); padding: var(--s6); border-radius: var(--r-l); background: var(--forest); color: #f7f2e6; text-align: center; border: 1px solid var(--gold); }
+.hero strong { font-family: var(--serif); font-size: 4rem; color: var(--gold); line-height: 1.1; }
+.days { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: var(--s2); }
+.days button { display: grid; place-items: center; min-height: 3rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); cursor: pointer; }
+.days button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.days small { font-size: .65rem; }
