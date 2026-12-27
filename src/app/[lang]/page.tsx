@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, BookText, CalendarCheck, Compass, GraduationCap, Headphones, Languages, Clock, Moon, ScrollText, Search, Sparkles } from "lucide-react";
+import { BookMarked, BookOpen, BookText, Compass, GraduationCap, Headphones, Languages, Clock, Moon, ScrollText, Search, Sparkles } from "lucide-react";
 import { NewsletterForm } from "@/components/forms/ContactForm";
 import { AudioShowcase, ContinueReading, PlayAyahButton, ProgressCard } from "@/components/home/HomeClient";
 import styles from "@/components/home/Home.module.css";
@@ -28,11 +28,11 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 const quick: [string, MessageKey, typeof BookOpen][] = [
   ["/surah", "surahList", BookOpen], ["/juz", "juz", BookText], ["/listen", "listen", Headphones], ["/search", "search", Search],
-  ["/prayer-times", "prayerTimes", Clock], ["/qibla", "qibla", Compass], ["/ramadan", "ramadan", Moon], ["/planner", "planner", CalendarCheck],
-];
+  ["/tafsir", "tafsir", ScrollText], ["/hadith", "hadith", BookMarked],
+  ["/prayer-times", "prayerTimes", Clock], ["/qibla", "qibla", Compass], ];
 const knowledge: [string, MessageKey, typeof BookOpen][] = [
-  ["/tafsir", "tafsir", ScrollText], ["/ai-tafsir", "aiTafsir", Sparkles], ["/tajweed", "tajweed", Languages],
-  ["/dictionary", "dictionary", BookText], ["/exams", "exams", GraduationCap],
+  ["/ai-tafsir", "aiTafsir", Sparkles], ["/tajweed", "tajweed", Languages],
+  ["/dictionary", "dictionary", BookText], ["/exams", "exams", GraduationCap], ["/ramadan", "ramadan", Moon],
 ];
 const featured = [1, 36, 67, 18, 55, 56, 112, 78];
 
@@ -64,6 +64,11 @@ export default async function Home({ params }: LangParams) {
             <button className="btn" aria-label={t("search")}><Search size={18} aria-hidden /> <span className={styles.searchText}>{t("search")}</span></button>
           </form>
         </div>
+      </section>
+
+      <div className={`container ${styles.body}`}>
+        <div className={styles.two}><ContinueReading /><ProgressCard /></div>
+
         <div className={styles.spreadWrap}>
           <div className={styles.spread}>
             <div className={styles.leaf}>
@@ -80,10 +85,24 @@ export default async function Home({ params }: LangParams) {
             </div>
           </div>
         </div>
-      </section>
 
-      <div className={`container ${styles.body}`}>
-        <div className={styles.two}><ContinueReading /><ProgressCard /></div>
+        <section>
+          <div className={styles.head}><h2>{t("quickAccess")}</h2></div>
+          <ul className={`plain tiles ${styles.grid8}`}>
+            {quick.map(([to, label, Icon]) => (
+              <li key={to}><Link className={`card ${styles.tile}`} href={href(to)}><Icon aria-hidden /><strong>{t(label)}</strong></Link></li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <div className={styles.head}><h2>{t("knowledge")}</h2></div>
+          <ul className={`plain tiles ${styles.grid5}`}>
+            {knowledge.map(([to, label, Icon]) => (
+              <li key={to}><Link className={`card ${styles.tile}`} href={href(to)}><Icon aria-hidden /><strong>{t(label)}</strong></Link></li>
+            ))}
+          </ul>
+        </section>
 
         <section>
           <div className={styles.head}><h2>{t("featured")}</h2><Link className={styles.more} href={href("/surah")}>{t("surahsCount")}</Link></div>
@@ -100,15 +119,6 @@ export default async function Home({ params }: LangParams) {
                 </li>
               );
             })}
-          </ul>
-        </section>
-
-        <section>
-          <div className={styles.head}><h2>{t("quickAccess")}</h2></div>
-          <ul className={`plain tiles ${styles.grid8}`}>
-            {quick.map(([to, label, Icon]) => (
-              <li key={to}><Link className={`card ${styles.tile}`} href={href(to)}><Icon aria-hidden /><strong>{t(label)}</strong></Link></li>
-            ))}
           </ul>
         </section>
 
@@ -142,15 +152,6 @@ export default async function Home({ params }: LangParams) {
         <section className={styles.audio}>
           <h2>{t("audioSection")}</h2>
           <AudioShowcase />
-        </section>
-
-        <section>
-          <div className={styles.head}><h2>{t("knowledge")}</h2></div>
-          <ul className={`plain tiles ${styles.grid5}`}>
-            {knowledge.map(([to, label, Icon]) => (
-              <li key={to}><Link className={`card ${styles.tile}`} href={href(to)}><Icon aria-hidden /><strong>{t(label)}</strong></Link></li>
-            ))}
-          </ul>
         </section>
 
         <section className={styles.news}>

@@ -13,7 +13,9 @@ export function Splash({ brand, tagline }: { brand: string; tagline: string }) {
       if (document.readyState === "complete") resolve();
       else window.addEventListener("load", () => resolve(), { once: true });
     });
-    Promise.all([loaded, document.fonts?.ready]).then(() => {
+    // Slow fonts or assets must never hold the page back.
+    const cap = new Promise<void>((resolve) => setTimeout(resolve, 1800));
+    Promise.race([Promise.all([loaded, document.fonts?.ready]), cap]).then(() => {
       setState("leaving");
       timer = setTimeout(() => setState("gone"), 450);
     });
@@ -23,7 +25,7 @@ export function Splash({ brand, tagline }: { brand: string; tagline: string }) {
   if (state === "gone") return null;
   return (
     <div id="splash" className={`${styles.splash} ${state === "leaving" ? styles.leaving : ""}`} role="status" aria-label={brand}>
-      <span className={styles.mark}><Image src="/icons/icon-512.png" alt="" width={112} height={112} priority /></span>
+      <span className={styles.mark}><Image src="/icons/icon-512.png" alt="" width={64} height={64} priority /></span>
       <strong>{brand}</strong>
       <span>{tagline}</span>
       <i className={styles.loader} aria-hidden />
