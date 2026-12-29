@@ -40,10 +40,21 @@ describe("/api/ai-tafsir", () => {
   it("grounds the model on the real ayah and enforces the guest limit", async () => {
     vi.stubEnv("GEMINI_API_KEY", "test-key");
     vi.stubEnv("FIREBASE_SERVICE_ACCOUNT", "");
-    const fetchMock = vi.fn().mockImplementation(async () => Response.json({ candidates: [{ content: { parts: [{ text: "উত্তর" }] } }] }));
+    // Gemini answers as a server-sent event stream.
+    const sse = `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: "উত্তর" }] }, finishReason: "STOP" }] })}\n\n`;
+    const fetchMock = vi.fn().mockImplementation(async () => new Response(sse));
     vi.stubGlobal("fetch", fetchMock);
-    const ask = () => ai(post({ question: "এই আয়াতের অর্থ?", s: 1, a: 1 }, { "x-forwarded-for": "10.0.0.7" }));
-    for (let i = 0; i < 3; i++) expect((await ask()).status).toBe(200);
+    // Reading the reply to the end releases the duplicate-question lock, as the chat page does.
+    const ask = async () => {
+      const res = await ai(post({ question: "এই আয়াতের অর্থ?", s: 1, a: 1 }, { "x-forwarded-for": "10.0.0.7" }));
+      return { status: res.status, body: await res.text() };
+    };
+    for (let i = 0; i < 3; i++) {
+      const reply = await ask();
+      expect(reply.status).toBe(200);
+      expect(reply.body).toContain('"delta":"উত্তর"');
+      expect(reply.body).toContain('"type":"done"');
+    }
     expect((await ask()).status).toBe(429);
     const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(sent.systemInstruction.parts[0].text).toContain("VERIFIED AYAH (Al-Fatihah 1:1)");

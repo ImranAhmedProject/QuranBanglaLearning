@@ -66,7 +66,6 @@ npm run check        # data validate + typecheck + lint + unit/API test + build
 npm start &          # তারপর ব্রাউজার টেস্ট
 pip install playwright && playwright install chromium
 npm run e2e          # Firebase কনফিগ থাকলে: EXPECT_FIREBASE=1 npm run e2e
-python3 tests/e2e/ai_assistant.py   # AI সহায়কের ব্রাউজার টেস্ট (আগে npm run build; আসল API key লাগে না)
 ```
 
 ## ফোল্ডার
