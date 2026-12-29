@@ -19,7 +19,14 @@ function admin() {
   }
 }
 
-export async function consumeQuota(token: string | null, ip: string) {
+export interface Quota {
+  ok: boolean;
+  remaining: number;
+  /** Returns the question to the caller when the AI service failed to answer it. */
+  refund?: () => Promise<void>;
+}
+
+export async function consumeQuota(token: string | null, ip: string): Promise<Quota> {
   const app = admin();
   let uid: string | null = null;
   if (app && token) uid = (await getAuth(app).verifyIdToken(token).catch(() => null))?.uid ?? null;
@@ -27,14 +34,23 @@ export async function consumeQuota(token: string | null, ip: string) {
   // Guests are counted by a one-way hash so raw IP addresses are never stored.
   const key = uid ? `u_${uid}` : `g_${createHash("sha256").update(`${day}|${ip}`).digest("hex").slice(0, 32)}`;
   const limit = uid ? USER_PER_DAY : GUEST_PER_DAY;
-  if (!app) return memory(key, limit);
+  if (!app) {
+    const result = memory(key, limit);
+    return { ...result, refund: result.ok ? async () => memory.release(key) : undefined };
+  }
 
   const db = getFirestore(app);
   const ref = db.collection("aiUsage").doc(`${day}_${key}`);
-  return db.runTransaction(async (tx) => {
+  const result = await db.runTransaction(async (tx) => {
     const used = (await tx.get(ref)).data()?.count ?? 0;
     if (used >= limit) return { ok: false, remaining: 0 };
     tx.set(ref, { count: used + 1, updatedAt: FieldValue.serverTimestamp() });
     return { ok: true, remaining: limit - used - 1 };
   });
+  const refund = () =>
+    db.runTransaction(async (tx) => {
+      const used = (await tx.get(ref)).data()?.count ?? 0;
+      if (used > 0) tx.set(ref, { count: used - 1, updatedAt: FieldValue.serverTimestamp() });
+    });
+  return { ...result, refund: result.ok ? refund : undefined };
 }

@@ -12,7 +12,7 @@ export default async function Page({ params }: LangParams) {
   return (
     <div className="container narrow page">
       <PageHeader lang={lang} title={t("aiTafsir")} path="/ai-tafsir" />
-      <AiChat surahs={getSurahs().map(({ n, bn, name, count }) => ({ n, bn, name, count }))} configured={Boolean(process.env.GEMINI_API_KEY)} />
+      <AiChat surahs={getSurahs().map(({ n, bn, name, ar, count }) => ({ n, bn, name, ar, count }))} configured={Boolean(process.env.GEMINI_API_KEY)} />
     </div>
   );
 }

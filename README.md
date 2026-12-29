@@ -24,7 +24,9 @@ npm run build && npm start
 | `NEXT_PUBLIC_SITE_URL` | আপনার আসল ডোমেইন (SEO, sitemap) |
 | `NEXT_PUBLIC_FIREBASE_*` | Firebase web config (`.env.example`-এ আপনার আগের মানগুলো দেওয়া আছে; এগুলো গোপন key নয়) |
 | `GEMINI_API_KEY` | AI সহায়ক। শুধু সার্ভারে; না দিলে পেজে “কনফিগার করা হয়নি” দেখাবে |
-| `GEMINI_MODEL` | ঐচ্ছিক, প্রথমে যে মডেল চেষ্টা হবে |
+| `GEMINI_MODEL` | ঐচ্ছিক, প্রথমে যে মডেল চেষ্টা হবে (না দিলে `gemini-3.5-flash-lite`) |
+| `GEMINI_DEEP_MODEL` | ঐচ্ছিক, বিস্তারিত ও ধাপে-ধাপে উত্তরের মডেল (না দিলে `gemini-3.8-flash`) |
+| `GEMINI_FALLBACK_MODELS` | ঐচ্ছিক, কমা দিয়ে বিকল্প মডেলের তালিকা |
 | `FIREBASE_SERVICE_ACCOUNT` | ঐচ্ছিক (service account JSON, এক লাইনে)। দিলে AI-এর দৈনিক সীমা স্থায়ীভাবে গোনা হয় (অতিথি ৩, সাইন-ইন ২০)। না দিলে সবার জন্য ৩, এবং serverless-এ এই গণনা রিস্টার্টে মুছে যায় |
 
 ## Firebase সেটআপ (আগের প্রজেক্টই ব্যবহার করা যাবে)
@@ -64,6 +66,7 @@ npm run check        # data validate + typecheck + lint + unit/API test + build
 npm start &          # তারপর ব্রাউজার টেস্ট
 pip install playwright && playwright install chromium
 npm run e2e          # Firebase কনফিগ থাকলে: EXPECT_FIREBASE=1 npm run e2e
+python3 tests/e2e/ai_assistant.py   # AI সহায়কের ব্রাউজার টেস্ট (আগে npm run build; আসল API key লাগে না)
 ```
 
 ## ফোল্ডার
